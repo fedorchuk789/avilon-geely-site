@@ -30,7 +30,7 @@
     { title: "Промывка топливной системы от 3 700 ₽*", file: "2026/11/servis-oktjabr_geely-3700_900x480", size: "600x320", ext: "jpg" },
     { title: "Выгода 50 % на первый визит для вашего автомобиля в АВИЛОН", file: "2026/07/1920x700_pervyj-vizit-na-servis_geely-1", size: "600x219", ext: "jpg" },
     { title: "«Дыши легко» — свежий воздух в салоне вашего Geely", file: "2026/05/dyshi-legko_1920h700", size: "600x219", ext: "jpg" },
-    { title: "Пройдите ТО Geely в АВИЛОН — получите бесплатное продление программы помощи на дорогах", file: "2026/04/pomoshh-na-dorogah-geely_720x400", size: "600x333", ext: "jpg" },
+    { title: "Программа помощи на дорогах", file: "2026/04/pomoshh-na-dorogah-geely_720x400", size: "600x333", ext: "jpg" },
     { title: "Пора на масляный сервис в АВИЛОН", file: "2025/02/masljanyj-servis_geely_900h480", size: "600x320", ext: "jpg" },
     { title: "Сезонный сервис", file: "2024/11/servis_nojabr_900h480", size: "600x320", ext: "jpg" },
     { title: "В День Рождения визит на сервис GEELY ещё выгоднее", file: "2025/02/2048x1152_avilon-vw_jan25", size: "600x338", ext: "jpg" },
@@ -491,7 +491,6 @@
       var card = document.createElement("article");
       card.className = "adv-card adv-" + look.tone;
       card.innerHTML =
-        '<span class="adv-tag"><span class="adv-dot"></span>' + esc(look.tag) + "</span>" +
         '<h3 class="adv-title">' + esc(a.title) + "</h3>" +
         '<p class="adv-text">' + esc(a.text) + "</p>" +
         '<button type="button" class="adv-link">Записаться ' + icon("arrowRight", "adv-arrow") + "</button>" +
@@ -691,14 +690,22 @@
     var width = 0, pos = start, target = start, tween = null, raf = 0, drag = null, touched = false;
     var reduced = matchMedia("(prefers-reduced-motion: reduce)").matches;
 
+    // Ring: positions are unbounded numbers, each spread sits at its shortest signed distance.
+    function mod(x) { return ((x % n) + n) % n; }
+    function wrap(x) { var m = mod(x); return m > n / 2 ? m - n : m; }
+
     function paint() {
       if (!width) return;
       for (var i = 0; i < items.length; i++) {
         var el = items[i];
-        var q = poseFor(i - pos, width);
-        if (q.hidden) { el.style.visibility = "hidden"; continue; }
+        var d = wrap(i - pos);
+        var q = poseFor(d, width);
+        // Fade the spread that is crossing from one stack to the other at the back of the ring.
+        var fade = n > 2 ? clamp((n / 2 - Math.abs(d)) * 1.5, 0, 1) : 1;
+        var op = Math.min(q.opacity, fade);
+        if (q.hidden || op <= 0) { el.style.visibility = "hidden"; continue; }
         el.style.visibility = "visible";
-        el.style.opacity = String(q.opacity);
+        el.style.opacity = String(op);
         el.style.transform = "translate3d(" + q.x.toFixed(2) + "px,0," + q.z.toFixed(2) + "px)";
         var l = pages[i * 2], r = pages[i * 2 + 1];
         l.style.transform = "rotateY(" + q.left.toFixed(2) + "deg)";
@@ -720,14 +727,13 @@
     function kick() { if (!raf) raf = requestAnimationFrame(frame); }
     function setIndex(i) {
       target = i;
-      countB.textContent = String(i + 1);
-      prevBtn.disabled = i === 0;
-      nextBtn.disabled = i === n - 1;
-      items.forEach(function (el, k) { el.setAttribute("aria-hidden", String(k !== i)); });
-      live.textContent = spreads[i].label + ", " + (i + 1) + " из " + n;
+      var k = mod(i);
+      countB.textContent = String(k + 1);
+      items.forEach(function (el, j) { el.setAttribute("aria-hidden", String(j !== k)); });
+      live.textContent = spreads[k].label + ", " + (k + 1) + " из " + n;
     }
     function go(to, ease) {
-      var next = clamp(to, 0, n - 1);
+      var next = Math.round(to);
       if (next !== target) setIndex(next);
       var dur = reduced ? 0 : durationFor(Math.abs(next - pos));
       tween = { from: pos, to: next, t0: performance.now(), dur: dur, ease: ease || easeInOut };
@@ -748,7 +754,7 @@
       new IntersectionObserver(function (e) { visible = e[0].isIntersecting; }).observe(root);
       setInterval(function () {
         if (touched || !visible || document.hidden || drag) return;
-        go(target >= n - 1 ? 0 : target + 1);
+        go(target + 1);
       }, autoPlay);
     }
 
@@ -775,7 +781,7 @@
       d.v = d.v * 0.6 + (-(e.clientX - d.lastX) / (width * 0.42) / (dt / 1000)) * 0.4;
       d.lastX = e.clientX;
       d.lastT = e.timeStamp;
-      pos = clamp(d.from - dx / (width * 0.42), -0.3, n - 0.7);
+      pos = d.from - dx / (width * 0.42);
       kick();
     });
     function up(e) {
@@ -783,9 +789,9 @@
       if (!d || d.id !== e.pointerId) return;
       drag = null;
       stage.removeAttribute("data-drag");
-      if (d.moved) { go(settle(pos, d.v, n), easeOut); return; }
+      if (d.moved) { go(Math.round(pos + clamp(d.v * 0.18, -1.5, 1.5)), easeOut); return; }
       var hit = e.target.closest && e.target.closest("[data-i]");
-      go(hit ? Number(hit.getAttribute("data-i")) : target);
+      go(hit ? target + wrap(Number(hit.getAttribute("data-i")) - target) : target);
     }
     stage.addEventListener("pointerup", up);
     stage.addEventListener("pointercancel", up);
@@ -794,8 +800,8 @@
       if (e.target !== root) return;
       var map = { ArrowRight: 1, ArrowDown: 1, PageDown: 1, ArrowLeft: -1, ArrowUp: -1, PageUp: -1 };
       if (e.key in map) go(target + map[e.key]);
-      else if (e.key === "Home") go(0);
-      else if (e.key === "End") go(n - 1);
+      else if (e.key === "Home") go(target + wrap(0 - target));
+      else if (e.key === "End") go(target + wrap(n - 1 - target));
       else return;
       e.preventDefault();
       touched = true;
