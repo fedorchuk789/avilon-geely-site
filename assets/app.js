@@ -28,8 +28,8 @@
     { title: "Новый год — новые привилегии для вашего автомобиля", file: "2026/11/ng-servis-geely_900x480", size: "600x320", ext: "jpg" },
     { title: "Подготовьте автомобиль к зиме за один визит", file: "2026/11/d6666929-5672-4bee-a8a4-9f7765a2483a", size: "600x338", ext: "png" },
     { title: "Промывка топливной системы от 3 700 ₽*", file: "2026/11/servis-oktjabr_geely-3700_900x480", size: "600x320", ext: "jpg" },
-    { title: "Выгода 50 % на первый визит для вашего автомобиля в АВИЛОН", file: "2026/07/1920x700_pervyj-vizit-na-servis_geely-1", size: "600x219", ext: "jpg" },
-    { title: "«Дыши легко» — свежий воздух в салоне вашего Geely", file: "2026/05/dyshi-legko_1920h700", size: "600x219", ext: "jpg" },
+    { title: "Выгода 50 % на первый визит для вашего автомобиля в АВИЛОН", file: "2026/07/1920x700_pervyj-vizit-na-servis_geely-1", size: "600x219", ext: "jpg", pos: "38% 50%" },
+    { title: "«Дыши легко» — свежий воздух в салоне вашего Geely", file: "2026/05/dyshi-legko_1920h700", size: "600x219", ext: "jpg", pos: "35% 50%" },
     { title: "Программа помощи на дорогах", file: "2026/04/pomoshh-na-dorogah-geely_720x400", size: "600x333", ext: "jpg" },
     { title: "Пора на масляный сервис в АВИЛОН", file: "2025/02/masljanyj-servis_geely_900h480", size: "600x320", ext: "jpg" },
     { title: "Сезонный сервис", file: "2024/11/servis_nojabr_900h480", size: "600x320", ext: "jpg" },
@@ -40,6 +40,7 @@
       image: UP + o.file + "." + o.ext,
       fallback: UP + o.file + "-" + o.size + "." + o.ext,
       service: "Акция: " + o.title,
+      pos: o.pos,
     };
   });
 
@@ -293,6 +294,10 @@
     $$("[data-icon]").forEach(function (el) {
       el.outerHTML = icon(el.getAttribute("data-icon"), el.getAttribute("data-cls"));
     });
+    $$("[data-check]").forEach(function (el) {
+      el.setAttribute("aria-hidden", "true");
+      el.innerHTML = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="3.2" stroke-linecap="round" stroke-linejoin="round"><path d="M20 6 9 17l-5-5"/></svg>';
+    });
     $$("[data-icon-inner]").forEach(function (el) {
       el.innerHTML = icon(el.getAttribute("data-icon-inner"), "size-5");
     });
@@ -401,9 +406,8 @@
     track.innerHTML = offers.map(function (o, i) {
       return (
         '<button type="button" data-i="' + i + '" class="offer-card panel panel-hover group flex snap-start flex-col overflow-hidden text-left">' +
-        '<span class="relative block aspect-[16/10] w-full overflow-hidden bg-surface">' +
-        '<img src="' + o.image + '" alt="" aria-hidden="true" loading="lazy" referrerpolicy="no-referrer" class="absolute inset-0 h-full w-full scale-110 object-cover opacity-60 blur-xl" />' +
-        '<img src="' + o.image + '" alt="' + esc(o.title) + '" loading="lazy" referrerpolicy="no-referrer" class="relative h-full w-full object-contain transition-transform duration-300 group-hover:scale-[1.03]" />' +
+        '<span class="offer-media">' +
+        '<img src="' + o.image + '" alt="' + esc(o.title) + '" loading="lazy" referrerpolicy="no-referrer" style="object-position:' + (o.pos || "50% 50%") + '" />' +
         "</span>" +
         '<span class="block p-4 font-display text-sm leading-snug md:text-[0.95rem]">' + esc(o.title) + "</span>" +
         "</button>"

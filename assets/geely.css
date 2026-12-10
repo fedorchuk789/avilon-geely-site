@@ -19,6 +19,53 @@
   }
 }
 
+/* Offer cards: the banner fills the frame edge to edge */
+.offer-media {
+  position: relative;
+  display: block;
+  width: 100%;
+  aspect-ratio: 15 / 8;
+  overflow: hidden;
+  background: var(--color-surface);
+}
+.offer-media img {
+  display: block;
+  width: 100%;
+  height: 100%;
+  object-fit: cover;
+  transition: transform 300ms ease;
+}
+.offer-card:hover .offer-media img { transform: scale(1.04); }
+
+/* Hero promo list with check marks */
+.hero-promos {
+  display: inline-flex;
+  flex-direction: column;
+  gap: 0.75rem;
+  margin-top: 1.25rem;
+  text-align: left;
+}
+.hero-promo {
+  display: flex;
+  align-items: center;
+  gap: 0.75rem;
+  font-family: var(--font-display);
+  font-weight: 600;
+  font-size: 0.95rem;
+  line-height: 1.25;
+  color: var(--color-fg);
+}
+.hero-promo .svc-check { width: 1.6rem; height: 1.6rem; }
+.hero-promo .svc-check svg { width: 0.95rem; height: 0.95rem; }
+@media (min-width: 400px) { .hero-promo { font-size: 1.05rem; } }
+@media (min-width: 640px) { .hero-promo { font-size: 1.2rem; } }
+@media (min-width: 1280px) {
+  .hero-promos { margin-top: 1.75rem; gap: 0.9rem; }
+  .hero-promo { font-size: 1.35rem; }
+  .hero-promo .svc-check { width: 1.9rem; height: 1.9rem; }
+  .hero-promo .svc-check svg { width: 1.1rem; height: 1.1rem; }
+}
+
 /* Services: dark list rows with a soft accent glow on the right */
 .svc-grid {
   display: grid;
