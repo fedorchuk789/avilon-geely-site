@@ -323,7 +323,7 @@
     $("#reviews-link").href = "https://yandex.ru/maps/?text=" + encodeURIComponent("Авилон Geely Волгоградский проспект");
 
     var navHtml = nav.map(function (n) {
-      return '<a href="' + n.href + '" class="text-sm whitespace-nowrap text-muted transition-colors hover:text-fg">' + esc(n.label) + "</a>";
+      return '<a href="' + n.href + '" class="nav-link">' + esc(n.label) + "</a>";
     }).join("");
     $("#nav-desktop").innerHTML = navHtml;
     $("#nav-mobile").innerHTML = nav.map(function (n) {
@@ -358,12 +358,7 @@
 
   function paintHeader() {
     var h = $("#site-header");
-    var solid = window.scrollY > 8 || state.menuOpen;
-    h.classList.toggle("border-line", solid);
-    h.classList.toggle("bg-bg/90", solid);
-    h.classList.toggle("backdrop-blur-md", solid);
-    h.classList.toggle("border-transparent", !solid);
-    h.classList.toggle("bg-transparent", !solid);
+    h.classList.toggle("is-scrolled", window.scrollY > 8 || state.menuOpen);
   }
 
   function initHeader() {
