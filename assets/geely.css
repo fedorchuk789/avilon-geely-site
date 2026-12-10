@@ -1,0 +1,221 @@
+/* Geely-specific additions on top of the recoloured Genesis stylesheet (site.css). */
+
+/* Hero: the Atlas-on-a-lift cut-out is close to square, so cap its height */
+.hero-car {
+  display: block;
+  width: 100%;
+  max-width: 34rem;
+  height: auto;
+  margin: 0 auto;
+  align-self: center;
+  filter: drop-shadow(0 30px 50px rgba(0, 0, 0, 0.55));
+}
+@media (min-width: 1024px) {
+  .hero-car {
+    width: auto;
+    max-width: 100%;
+    max-height: min(74vh, 42rem);
+    justify-self: center;
+  }
+}
+
+/* Services: dark list rows with a soft accent glow on the right */
+.svc-grid {
+  display: grid;
+  gap: 0.6rem;
+  grid-template-columns: 1fr;
+  padding: 0.75rem;
+  border-radius: 1.5rem;
+  border: 1px solid var(--color-line);
+  background: #131316;
+}
+@media (min-width: 640px) { .svc-grid { grid-template-columns: repeat(2, 1fr); } }
+@media (min-width: 1024px) { .svc-grid { grid-template-columns: repeat(3, 1fr); gap: 0.7rem; padding: 0.9rem; } }
+
+.svc-row {
+  position: relative;
+  display: flex;
+  align-items: center;
+  gap: 0.85rem;
+  min-height: 3.75rem;
+  padding: 0.85rem 1.1rem;
+  overflow: hidden;
+  text-align: left;
+  border-radius: 0.9rem;
+  border: 1px solid color-mix(in oklab, var(--color-fg) 6%, transparent);
+  background:
+    linear-gradient(90deg, transparent 55%, color-mix(in oklab, var(--color-copper) 22%, transparent) 100%),
+    #1d1d21;
+  transition: border-color 200ms ease, background-color 200ms ease, transform 200ms ease;
+}
+.svc-row::after {
+  content: "";
+  position: absolute;
+  inset: 0 0 0 auto;
+  width: 45%;
+  background: radial-gradient(70% 120% at 100% 50%, color-mix(in oklab, var(--color-copper) 28%, transparent), transparent 70%);
+  opacity: 0.55;
+  pointer-events: none;
+  transition: opacity 200ms ease;
+}
+.svc-row:hover {
+  border-color: color-mix(in oklab, var(--color-copper) 45%, transparent);
+  background-color: #222227;
+}
+.svc-row:hover::after { opacity: 1; }
+
+.svc-check {
+  display: grid;
+  place-items: center;
+  flex-shrink: 0;
+  width: 1.15rem;
+  height: 1.15rem;
+  border-radius: 999px;
+  background: var(--color-copper);
+  color: #0c0c0e;
+}
+.svc-check svg { width: 0.7rem; height: 0.7rem; }
+.svc-name {
+  position: relative;
+  z-index: 1;
+  font-size: 0.95rem;
+  font-weight: 500;
+  line-height: 1.3;
+  color: var(--color-fg);
+}
+
+/* Review stars that are not lit */
+.star-off {
+  color: color-mix(in oklab, var(--color-ink) 22%, transparent);
+  fill: color-mix(in oklab, var(--color-ink) 22%, transparent);
+}
+
+/* Select for the booking form */
+select.field {
+  appearance: none;
+  background-image: linear-gradient(45deg, transparent 50%, var(--color-muted) 50%),
+    linear-gradient(135deg, var(--color-muted) 50%, transparent 50%);
+  background-position: calc(100% - 1.25rem) 50%, calc(100% - 0.9rem) 50%;
+  background-size: 0.35rem 0.35rem;
+  background-repeat: no-repeat;
+}
+
+/* Advantages: pastel cards with a big 3D icon peeking from the corner */
+.adv-grid {
+  display: grid;
+  gap: 1.25rem;
+  grid-template-columns: 1fr;
+}
+@media (min-width: 768px) { .adv-grid { grid-template-columns: repeat(2, 1fr); gap: 1.5rem; } }
+@media (min-width: 1200px) { .adv-grid { grid-template-columns: repeat(3, 1fr); } }
+
+.adv-card {
+  position: relative;
+  overflow: hidden;
+  display: flex;
+  flex-direction: column;
+  align-items: flex-start;
+  min-height: 17rem;
+  padding: 1.75rem 1.75rem 1.6rem;
+  border-radius: 1.25rem;
+  border: 1px solid rgba(20, 20, 22, 0.06);
+  background: var(--adv-bg);
+  color: #141416;
+  box-shadow: 0 1px 2px rgba(20, 20, 22, 0.04), 0 10px 30px -18px rgba(20, 20, 22, 0.25);
+  transition: transform 220ms ease, box-shadow 220ms ease;
+}
+.adv-card:hover {
+  transform: translateY(-3px);
+  box-shadow: 0 1px 2px rgba(20, 20, 22, 0.05), 0 18px 40px -18px rgba(20, 20, 22, 0.35);
+}
+.adv-peach { --adv-bg: linear-gradient(160deg, #fff7ea 0%, #ffe9c7 100%); --adv-dot: #f59e0b; }
+.adv-slate { --adv-bg: linear-gradient(160deg, #f5f7fb 0%, #e8edf5 100%); --adv-dot: #475569; }
+.adv-lavender { --adv-bg: linear-gradient(160deg, #f6f1ff 0%, #e6ddfb 100%); --adv-dot: #8b5cf6; }
+.adv-mint { --adv-bg: linear-gradient(160deg, #ecfdf5 0%, #c9f4e1 100%); --adv-dot: #10b981; }
+.adv-sky { --adv-bg: linear-gradient(160deg, #eef6ff 0%, #d4e7fc 100%); --adv-dot: #3f86e0; }
+.adv-rose { --adv-bg: linear-gradient(160deg, #fff1f3 0%, #fbd9df 100%); --adv-dot: #e11d48; }
+
+.adv-tag {
+  display: inline-flex;
+  align-items: center;
+  gap: 0.5rem;
+  padding: 0.35rem 0.8rem;
+  border-radius: 999px;
+  background: rgba(255, 255, 255, 0.75);
+  font-size: 0.8rem;
+  font-weight: 600;
+  color: #3a3834;
+}
+.adv-dot {
+  width: 0.5rem;
+  height: 0.5rem;
+  border-radius: 999px;
+  background: var(--adv-dot);
+}
+.adv-title {
+  position: relative;
+  z-index: 1;
+  margin-top: 1.25rem;
+  font-family: var(--font-display);
+  font-size: 1.3rem;
+  font-weight: 600;
+  line-height: 1.25;
+}
+.adv-text {
+  position: relative;
+  z-index: 1;
+  margin-top: 0.75rem;
+  max-width: 72%;
+  font-size: 0.92rem;
+  line-height: 1.55;
+  color: #3a3834;
+}
+.adv-link {
+  position: relative;
+  z-index: 1;
+  display: inline-flex;
+  align-items: center;
+  gap: 0.4rem;
+  margin-top: auto;
+  padding-top: 1.25rem;
+  font-size: 0.92rem;
+  font-weight: 700;
+  color: #141416;
+}
+.adv-arrow {
+  width: 1rem;
+  height: 1rem;
+  transition: transform 200ms ease;
+}
+.adv-link:hover .adv-arrow { transform: translateX(3px); }
+.adv-icon {
+  position: absolute;
+  right: -1.5rem;
+  bottom: -1.75rem;
+  width: 8.5rem;
+  height: 8.5rem;
+  object-fit: contain;
+  transform: rotate(-8deg);
+  filter: drop-shadow(0 14px 22px rgba(20, 20, 22, 0.22));
+  pointer-events: none;
+  transition: transform 300ms ease;
+}
+.adv-card:hover .adv-icon { transform: rotate(-3deg) scale(1.04); }
+@media (min-width: 768px) {
+  .adv-icon { width: 9.5rem; height: 9.5rem; }
+}
+
+/* Footer: dark navy instead of the accent fill */
+.site-footer {
+  background: #0b1a36;
+  color: var(--color-ivory);
+}
+.site-footer .footer-link { color: color-mix(in oklab, var(--color-ivory) 82%, transparent); }
+.site-footer .footer-link:hover { opacity: 1; color: #fff; }
+.site-footer .footer-legal { color: color-mix(in oklab, var(--color-ivory) 55%, transparent); }
+.site-footer .footer-cta { background: var(--color-copper); color: #fff; }
+.site-footer .footer-wordmark { filter: brightness(0) invert(1); opacity: 0.12; }
+
+.logo-light {
+  filter: brightness(0) invert(1);
+}

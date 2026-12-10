@@ -1,0 +1,292 @@
+<!doctype html>
+<html lang="ru">
+  <head>
+    <meta charset="utf-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1" />
+    <title>АВИЛОН · Сервис Geely</title>
+    <meta
+      name="description"
+      content="Официальный сервис Geely в Москве — АВИЛОН на Волгоградском проспекте. ТО, диагностика, ремонт двигателя, подвески и электрики, шиномонтаж. Приёмка ежедневно 8:00–21:40."
+    />
+    <meta name="theme-color" content="#0c0c0e" />
+    <link rel="icon" type="image/png" href="images/geely-logo.png" />
+    <link rel="stylesheet" href="assets/site.css" />
+    <link rel="stylesheet" href="assets/geely.css" />
+  </head>
+  <body>
+    <header id="site-header" class="fixed inset-x-0 top-0 z-40 border-b transition-colors duration-200 border-transparent bg-transparent">
+      <div class="mx-auto flex h-16 max-w-7xl items-center gap-2 px-4 min-[400px]:gap-3 min-[400px]:px-5 md:h-20 md:gap-4">
+        <a href="#top" class="shrink-0" aria-label="AVILON" data-close-menu>
+          <img src="images/avilon-logo.webp" alt="AVILON" class="h-4 w-auto brightness-0 invert min-[400px]:h-5 md:h-6" />
+        </a>
+        <img src="images/geely-logo.png" alt="Geely" class="logo-light h-8 w-auto shrink-0 md:h-10" />
+
+        <nav id="nav-desktop" class="ml-4 hidden items-center gap-4 xl:flex xl:gap-5" aria-label="Разделы"></nav>
+
+        <a data-tel="main" class="ml-auto hidden items-center gap-2 text-sm whitespace-nowrap text-fg 2xl:flex">
+          <span data-icon="phone" data-cls="size-4 text-copper"></span>
+          <span class="underline decoration-copper/70 decoration-1 underline-offset-4" data-phone="main"></span>
+        </a>
+
+        <span data-afb="Запись" data-size="sm" data-noarrow data-class="ml-auto !hidden md:!inline-flex 2xl:ml-0" data-book></span>
+
+        <button
+          id="menu-btn"
+          type="button"
+          class="btn-ghost ml-auto grid size-11 shrink-0 place-items-center rounded-full xl:hidden md:ml-0"
+          aria-label="Открыть меню"
+          aria-expanded="false"
+        ></button>
+      </div>
+    </header>
+
+    <div id="mobile-menu" class="fixed inset-x-0 top-16 bottom-0 z-50 overflow-y-auto bg-bg px-6 pt-2 pb-8 md:top-20 xl:hidden" hidden>
+      <nav id="nav-mobile" class="flex flex-col" aria-label="Мобильные разделы"></nav>
+      <a data-tel="main" class="mt-6 flex items-center gap-2 text-lg">
+        <span data-icon="phone" data-cls="size-5 text-copper"></span>
+        <span class="underline decoration-copper/70 decoration-1 underline-offset-4" data-phone="main"></span>
+      </a>
+      <span data-afb="Записаться на сервис" data-full data-class="mt-6" data-book></span>
+    </div>
+
+    <main>
+      <!-- Hero -->
+      <section id="top" class="relative overflow-hidden hero-clip pt-28 pb-14 md:pt-36 md:pb-24 lg:pt-44 lg:pb-28">
+        <div class="aurora" aria-hidden="true">
+          <span class="aurora-blob aurora-a"></span>
+          <span class="aurora-blob aurora-b"></span>
+          <span class="aurora-blob aurora-c"></span>
+          <span class="aurora-blob aurora-d"></span>
+          <span class="aurora-blob aurora-e"></span>
+        </div>
+        <div class="relative z-10 mx-auto grid max-w-7xl gap-6 px-5 lg:grid-cols-[auto_1fr] lg:items-stretch lg:gap-10">
+          <div class="flex flex-col text-center lg:justify-between lg:py-[4%] lg:text-left">
+            <div>
+              <h1 class="font-display text-[1.22rem] leading-tight font-semibold min-[400px]:text-[1.4rem] sm:text-3xl lg:text-[1.85rem] xl:text-[2.2rem] 2xl:text-[2.5rem]">
+                <span class="whitespace-nowrap">Ремонт и ТО Geely</span>
+                <br />
+                <span class="whitespace-nowrap">в официальном дилере</span>
+              </h1>
+              <p class="mt-4 font-display text-base leading-tight font-bold whitespace-nowrap text-copper min-[400px]:text-lg sm:text-xl xl:mt-6 xl:text-2xl">
+                −50% при первом визите
+              </p>
+            </div>
+            <span data-afb="Записаться на сервис" data-size="lg" data-class="mt-10 hidden self-start lg:inline-flex" data-book="Плановое ТО"></span>
+          </div>
+
+          <img src="images/hero-atlas.png" alt="Geely Atlas на подъёмнике" class="hero-car" fetchpriority="high" />
+
+          <span data-afb="Записаться на сервис" data-class="-mt-2 self-center justify-self-center lg:hidden" data-book="Плановое ТО"></span>
+        </div>
+      </section>
+
+      <!-- Offers -->
+      <section id="akcii" class="mx-auto max-w-7xl px-5 py-14 md:py-20">
+        <div class="flex items-end justify-between gap-4">
+          <h2 class="max-w-4xl font-display text-[1.65rem] leading-tight min-[400px]:text-3xl md:text-5xl">Акции сервиса</h2>
+          <div class="hidden shrink-0 gap-2 sm:flex">
+            <button type="button" id="offers-prev" aria-label="Предыдущие предложения" class="btn-ghost grid size-11 place-items-center rounded-full disabled:cursor-default disabled:opacity-30" data-icon-inner="chevronLeft"></button>
+            <button type="button" id="offers-next" aria-label="Следующие предложения" class="btn-ghost grid size-11 place-items-center rounded-full disabled:cursor-default disabled:opacity-30" data-icon-inner="chevronRight"></button>
+          </div>
+        </div>
+        <div id="offers-track" class="offers-track mt-6 -mx-5 grid snap-x snap-mandatory gap-3 overflow-x-auto scroll-px-5 px-5 pb-2 md:mt-8 md:gap-4"></div>
+      </section>
+
+      <!-- Services -->
+      <section id="uslugi" class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+          <h2 class="font-display text-3xl leading-tight md:text-5xl">Услуги сервиса</h2>
+          <div id="services-grid" class="svc-grid mt-8 md:mt-10"></div>
+          <div class="mt-8 flex justify-start md:mt-10">
+            <span data-afb="Записаться на сервис" data-size="lg" data-book></span>
+          </div>
+        </div>
+      </section>
+
+      <!-- Gallery -->
+      <section id="foto" class="border-t border-line">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+          <h2 class="text-center font-display text-3xl leading-tight md:text-5xl">Фотографии сервиса</h2>
+          <div id="gallery" class="mt-8 md:mt-10"></div>
+        </div>
+      </section>
+
+      <!-- Advantages -->
+      <section id="pochemu" class="bg-paper text-ink">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+          <h2 class="max-w-3xl font-display text-3xl leading-tight md:text-5xl">Преимущества</h2>
+          <div id="advantages" class="adv-grid mt-8 md:mt-10"></div>
+        </div>
+      </section>
+
+      <!-- Reviews -->
+      <section id="otzyvy" class="relative overflow-hidden bg-ivory text-ink">
+        <div aria-hidden="true" class="pointer-events-none absolute inset-x-0 top-1/2 h-72 -translate-y-1/4">
+          <div class="absolute left-[8%] h-64 w-64 rounded-full bg-copper/35 blur-3xl"></div>
+          <div class="absolute left-[45%] top-10 h-56 w-72 rounded-full bg-copper-deep/25 blur-3xl"></div>
+          <div class="absolute right-[6%] h-60 w-60 rounded-full bg-[#9cc3f5]/45 blur-3xl"></div>
+        </div>
+        <div class="relative mx-auto max-w-7xl px-5 pt-16 md:pt-24">
+          <div class="flex flex-wrap items-end justify-between gap-x-6 gap-y-2">
+            <h2 class="max-w-xl font-display text-3xl leading-tight md:text-5xl">Отзывы клиентов</h2>
+            <a
+              id="reviews-link"
+              target="_blank"
+              rel="noopener noreferrer"
+              class="flex items-center gap-2 text-sm text-ink-soft underline decoration-copper/50 underline-offset-4 transition-colors hover:text-copper-deep hover:decoration-copper"
+            >
+              <span data-icon="star" data-cls="size-4 fill-copper text-copper"></span>
+              Отзывы с Яндекс Карт
+            </a>
+          </div>
+        </div>
+        <svg class="absolute h-0 w-0" aria-hidden="true" focusable="false">
+          <defs>
+            <filter id="container-glass" x="0%" y="0%" width="100%" height="100%" color-interpolation-filters="sRGB">
+              <feTurbulence type="fractalNoise" baseFrequency="0.02 0.02" numOctaves="1" seed="1" result="turbulence" />
+              <feGaussianBlur in="turbulence" stdDeviation="2" result="blurredNoise" />
+              <feDisplacementMap in="SourceGraphic" in2="blurredNoise" scale="120" xChannelSelector="R" yChannelSelector="B" result="displaced" />
+              <feGaussianBlur in="displaced" stdDeviation="4" result="finalBlur" />
+              <feComposite in="finalBlur" in2="finalBlur" operator="over" />
+            </filter>
+          </defs>
+        </svg>
+        <div id="reviews" class="group flex overflow-hidden p-1 [--gap:1rem] [gap:var(--gap)] [--duration:60s] flex-row reviews-marquee relative mt-8 py-4 md:mt-10" aria-label="Отзывы клиентов"></div>
+        <div class="h-16 md:h-24" aria-hidden="true"></div>
+      </section>
+
+      <!-- Contacts + form -->
+      <section id="zapis" class="border-t border-line bg-bg text-fg">
+        <div class="mx-auto max-w-7xl px-5 py-16 md:py-24">
+          <div class="grid gap-4 lg:grid-cols-[1.5fr_1fr]">
+            <div class="panel overflow-hidden lg:min-h-[24rem]">
+              <iframe id="map" title="Карта: АВИЛОН Geely, Волгоградский проспект, 41, стр. 2" class="map-frame h-72 w-full md:h-96 lg:h-full" loading="lazy"></iframe>
+            </div>
+            <div class="panel p-6">
+              <p class="flex items-start gap-3">
+                <span data-icon="mapPin" data-cls="mt-1 size-5 shrink-0 text-copper"></span>
+                <span>
+                  <span class="block font-semibold" data-text="address"></span>
+                  <span class="mt-1 block text-sm text-muted">Метро «Текстильщики» или «Новохохловская».</span>
+                </span>
+              </p>
+              <dl class="mt-5 grid gap-3 text-sm">
+                <div class="flex justify-between gap-4 border-t border-line pt-3">
+                  <dt class="text-muted">Сервис</dt>
+                  <dd>ежедневно 8:00–21:40</dd>
+                </div>
+                <div class="flex justify-between gap-4 border-t border-line pt-3">
+                  <dt class="text-muted">Автосалон</dt>
+                  <dd>ежедневно 9:00–21:40</dd>
+                </div>
+              </dl>
+              <div class="mt-5 flex flex-col gap-2">
+                <a data-tel="main" class="flex items-center gap-2 text-sm">
+                  <span data-icon="phone" data-cls="size-4 text-copper"></span>
+                  <span>Волгоградский пр-т <span data-phone="main"></span></span>
+                </a>
+                <a data-tel="second" class="flex items-center gap-2 text-sm">
+                  <span data-icon="phone" data-cls="size-4 text-copper"></span>
+                  <span>МКАД, 15 км (Белая Дача) <span data-phone="second"></span></span>
+                </a>
+              </div>
+              <p class="mt-4 text-sm text-muted" data-text="address2"></p>
+              <a id="yandex-link" target="_blank" rel="noreferrer" class="mt-5 inline-flex text-sm font-semibold text-copper">Открыть в Яндекс Картах</a>
+            </div>
+          </div>
+
+          <div class="mt-14 max-w-2xl md:mt-20">
+            <h2 class="font-display text-3xl leading-tight md:text-5xl">Оставить заявку</h2>
+
+            <div id="form-done" class="panel mt-8 p-6" hidden>
+              <p class="font-display text-2xl">Заявка собрана</p>
+              <p class="mt-3 text-sm text-muted"><span data-text="service"></span>. Откройте письмо и нажмите «Отправить» — или позвоните, если удобнее голосом.</p>
+              <div class="mt-6 flex flex-col gap-3 sm:flex-row">
+                <span id="mail-btn-slot"></span>
+                <a data-tel="main" class="btn-ghost rounded-full px-5 py-3 text-center text-sm font-semibold">Позвонить в сервис</a>
+              </div>
+              <button type="button" id="form-edit" class="mt-4 text-sm text-muted underline">Изменить заявку</button>
+            </div>
+
+            <form id="book-form" class="mt-8 grid gap-4" novalidate>
+              <label class="grid gap-2 text-sm">
+                <span class="text-muted">Имя</span>
+                <input class="field" name="name" autocomplete="name" placeholder="Иван" />
+                <span class="text-copper" data-err="name" hidden></span>
+              </label>
+              <label class="grid gap-2 text-sm">
+                <span class="text-muted">Телефон</span>
+                <input class="field" name="phone" type="tel" autocomplete="tel" inputmode="tel" placeholder="+7 900 000-00-00" />
+                <span class="text-copper" data-err="phone" hidden></span>
+              </label>
+              <label class="grid gap-2 text-sm">
+                <span class="text-muted">Услуга</span>
+                <select class="field" name="service" id="service-select"></select>
+              </label>
+              <label class="flex items-start gap-3 text-sm text-muted">
+                <input type="checkbox" name="consent" class="mt-1 size-4 accent-copper" />
+                <span>
+                  Соглашаюсь на обработку имени и телефона, чтобы АВИЛОН связался по этой заявке.
+                  <span class="mt-1 block text-copper" data-err="consent" hidden></span>
+                </span>
+              </label>
+              <span data-afb="Оставить заявку" data-full data-type="submit"></span>
+            </form>
+          </div>
+        </div>
+      </section>
+    </main>
+
+    <footer class="site-footer overflow-hidden">
+      <div class="mx-auto max-w-7xl px-5 pt-10 md:pt-20">
+        <div class="grid grid-cols-2 gap-x-4 gap-y-8 md:grid-cols-[1.3fr_1fr_1fr_1.2fr] md:gap-8">
+          <div class="col-span-2 md:col-span-1">
+            <p class="font-display text-[1.3rem] leading-tight whitespace-nowrap min-[400px]:text-2xl md:text-4xl md:whitespace-normal">
+              Запишитесь <br class="hidden md:inline" />
+              на сервис
+            </p>
+            <button type="button" data-book class="footer-cta mt-4 rounded-full px-6 py-3 text-sm md:mt-6 md:px-7 md:py-3.5 font-semibold transition-transform hover:-translate-y-0.5">
+              Оставить заявку
+            </button>
+          </div>
+          <div>
+            <p class="text-xs font-semibold tracking-[0.18em] uppercase md:text-sm">Разделы</p>
+            <div id="footer-nav" class="mt-3 flex flex-col items-start gap-2 md:mt-5 md:gap-3"></div>
+          </div>
+          <div>
+            <p class="text-xs font-semibold tracking-[0.18em] uppercase md:text-sm">Услуги</p>
+            <div id="footer-services" class="mt-3 flex flex-col items-start gap-2 md:mt-5 md:gap-3"></div>
+          </div>
+          <div class="col-span-2 md:col-span-1">
+            <p class="text-xs font-semibold tracking-[0.18em] uppercase md:text-sm">Контакты</p>
+            <div class="mt-3 flex flex-col items-start gap-2 md:mt-5 md:gap-3">
+              <a data-tel="main" class="footer-link" data-phone="main"></a>
+              <a data-tel="second" class="footer-link">Белая Дача <span data-phone="second"></span></a>
+              <a id="footer-mail" class="footer-link normal-case"></a>
+              <span class="footer-link normal-case">Волгоградский пр-т, 41, стр. 2</span>
+              <span class="footer-link normal-case">Сервис ежедневно 8:00–21:40</span>
+            </div>
+          </div>
+        </div>
+        <p class="footer-legal mt-8 max-w-3xl text-[0.7rem] leading-relaxed md:mt-12 md:text-xs">
+          © 2026 Avilon Geely — официальный дилер Geely в Москве. АО «АВИЛОН АГ», ОГРН 1027700000151, ИНН 7705133757.
+          Информация о сервисе справочная и не является публичной офертой (ст. 437 ГК РФ). Цены и условия акций
+          подтверждает мастер-консультант.
+        </p>
+      </div>
+      <div class="mt-5 px-3 md:mt-6 md:px-5" aria-hidden="true">
+        <img src="images/avilon-logo.webp" alt="" class="footer-wordmark mx-auto block w-full max-w-[110rem]" />
+      </div>
+      <div class="h-20 md:hidden" aria-hidden="true"></div>
+    </footer>
+
+    <div class="fixed inset-x-0 bottom-0 z-30 border-t border-line bg-bg/95 p-3 backdrop-blur md:hidden">
+      <div class="grid grid-cols-2 gap-2">
+        <a data-tel="main" class="btn-ghost rounded-full py-3 text-center text-sm font-semibold">Позвонить</a>
+        <span data-afb="Запись" data-full data-noarrow data-book></span>
+      </div>
+    </div>
+
+    <script src="assets/app.js"></script>
+  </body>
+</html>
