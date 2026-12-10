@@ -258,13 +258,14 @@ select.field {
   padding: 0.75rem 0.75rem 0;
   pointer-events: none;
 }
+@media (min-width: 640px) { .nav-wrap { padding-left: 1.25rem; padding-right: 1.25rem; } }
 @media (min-width: 768px) { .nav-wrap { padding-top: 1rem; } }
 .nav-pill {
   pointer-events: auto;
   display: flex;
   align-items: center;
   gap: 0.5rem;
-  max-width: 72rem;
+  max-width: 77.5rem; /* = max-w-7xl content minus px-5, aligns with the hero text and image */
   height: 3.5rem;
   margin: 0 auto;
   padding: 0 0.5rem 0 1.25rem;
@@ -344,7 +345,21 @@ select.field {
   box-shadow: 0 20px 40px -16px rgba(0, 0, 0, 0.7);
 }
 .nav-drop[hidden] { display: none; }
-@media (min-width: 768px) { .nav-drop { top: 5.25rem; max-width: 72rem; margin: 0 auto; } }
+@media (min-width: 768px) { .nav-drop { top: 5.25rem; max-width: 77.5rem; margin: 0 auto; } }
+
+/* Hero fog: the aurora layer drifts with the cursor ("lean"), so its own bottom fade can slide
+   past the section edge and leave a blue strip. Fade to the page colour on the section itself. */
+.hero-clip::after {
+  content: "";
+  position: absolute;
+  left: 0;
+  right: 0;
+  bottom: -1px;
+  height: 30%;
+  background: linear-gradient(to bottom, transparent, var(--color-bg) 80%);
+  pointer-events: none;
+  z-index: 1;
+}
 
 .logo-light {
   filter: brightness(0) invert(1);
